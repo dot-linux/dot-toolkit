@@ -28,7 +28,7 @@
 #include "base/signal.h"
 #include "base/strings.h"
 
-namespace cutefish::base::mimeapps {
+namespace dot::base::mimeapps {
 
 using Lines = std::vector<std::string>;
 
@@ -504,7 +504,7 @@ bool setDefaultTerminal(const std::string& path, const std::string& desktopId)
     return writeLines(path, lines);
 }
 
-static constexpr char kRuntime[] = "org.cutefish.AppRuntime";
+static constexpr char kRuntime[] = "org.dot.AppRuntime";
 static constexpr char kRuntimePath[] = "/AppRuntime";
 
 // Without the runtime: the entry's command, here.
@@ -582,4 +582,4 @@ void openUri(const std::string& uri, const std::string& activationToken, std::fu
     });
 }
 
-} // namespace cutefish::base::mimeapps
+} // namespace dot::base::mimeapps

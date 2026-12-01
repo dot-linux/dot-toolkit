@@ -29,8 +29,8 @@
 #include "wayland/connection.h"
 #include "wayland/shell_surface.h"
 
-using namespace cutefish;
-using namespace cutefish::ui;
+using namespace dot;
+using namespace dot::ui;
 
 namespace {
 

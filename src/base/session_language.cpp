@@ -9,11 +9,11 @@
 #include "base/dbus.h"
 #include "base/locale.h"
 
-namespace cutefish::base {
+namespace dot::base {
 
-static constexpr const char* kService = "org.cutefish.Services";
-static constexpr const char* kPath = "/org/cutefish/Services/Language";
-static constexpr const char* kInterface = "org.cutefish.Services.Language";
+static constexpr const char* kService = "org.dot.Services";
+static constexpr const char* kPath = "/org/dot/Services/Language";
+static constexpr const char* kInterface = "org.dot.Services.Language";
 
 struct SessionLanguage::Private
 {
@@ -90,4 +90,4 @@ bool SessionLanguage::apply(const std::map<std::string, std::string>& variables)
     return true;
 }
 
-} // namespace cutefish::base
+} // namespace dot::base

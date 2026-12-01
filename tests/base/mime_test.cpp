@@ -19,7 +19,7 @@
 #include "base/paths.h"
 #include "base/timer.h"
 
-using namespace cutefish::base;
+using namespace dot::base;
 namespace fs = std::filesystem;
 
 namespace {
@@ -29,7 +29,7 @@ class MimeAppsTest : public testing::Test
 protected:
     void SetUp() override
     {
-        m_directory = fs::temp_directory_path() / ("cutefish-mimeapps-" + std::to_string(getpid()));
+        m_directory = fs::temp_directory_path() / ("dot-mimeapps-" + std::to_string(getpid()));
         fs::create_directories(m_directory);
     }
     void TearDown() override { fs::remove_all(m_directory); }
@@ -72,7 +72,7 @@ TEST_F(MimeAppsTest, SetsDefaultAndUpdatesAssociations)
                                             "[Added Associations]\ntext/plain=old.desktop;new.desktop;\n"
                                             "[Removed Associations]\ntext/plain=new.desktop;other.desktop;\n"));
     ASSERT_TRUE(mimeapps::setDefault(list, "text/plain", "new.desktop"));
-    // What MimeApps::setDefault in cutefish-framework writes, byte for byte: the
+    // What MimeApps::setDefault in dot-framework writes, byte for byte: the
     // file's last line break makes an empty line, which the group keeps.
     EXPECT_EQ(file::read(list).value_or(""),
               "# kept\n[Default Applications]\ntext/plain=new.desktop;\n"
@@ -115,7 +115,7 @@ TEST_F(MimeAppsTest, KeepsTheTerminalList)
 // Reference types measured on the laptop, for these files.
 TEST(MimeTest, DetectsTypesOfFiles)
 {
-    const fs::path directory = fs::temp_directory_path() / ("cutefish-mime-detect-" + std::to_string(getpid()));
+    const fs::path directory = fs::temp_directory_path() / ("dot-mime-detect-" + std::to_string(getpid()));
     fs::create_directories(directory / "folder");
     const auto write = [&directory](const std::string& name, std::string_view contents) {
         ASSERT_TRUE(file::writeAtomically((directory / name).string(), contents));
@@ -223,7 +223,7 @@ TEST_F(MimeAppsTest, OpensAUriThroughTheApplicationRuntime)
     std::string appId;
     std::vector<std::string> arguments;
     std::string token;
-    dbus::Object runtime(runtimeBus.get(), "/AppRuntime", "org.cutefish.AppRuntime");
+    dbus::Object runtime(runtimeBus.get(), "/AppRuntime", "org.dot.AppRuntime");
     runtime.addMethod(
             "launchApplication",
             [&](const std::string& id, const std::vector<std::string>& args, const std::string& activationToken) {
@@ -234,7 +234,7 @@ TEST_F(MimeAppsTest, OpensAUriThroughTheApplicationRuntime)
             },
             dbus::ArgumentNames {{"appId", "arguments", "activationToken"}, {"pid"}});
     runtime.publish();
-    ASSERT_TRUE(runtimeBus->requestName("org.cutefish.AppRuntime"));
+    ASSERT_TRUE(runtimeBus->requestName("org.dot.AppRuntime"));
 
     fs::create_directories(path("applications"));
     std::ofstream(path("applications/handler.desktop"))

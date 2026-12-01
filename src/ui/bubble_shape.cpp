@@ -9,7 +9,7 @@
 
 #include "base/transform.h"
 
-namespace cutefish::ui {
+namespace dot::ui {
 
 // Keeps a fillet off the corner rounding, so the edge next to the arrow is straight.
 static constexpr double kCornerClearance = 2;
@@ -20,7 +20,7 @@ static double continuousCornerExtent(double radius, double halfSize)
 }
 
 // One corner of x^3 + y^3 = 1, scaled to rx by ry around the centre and
-// turned by the angle; in step with rounded_path.cpp and FishUI's
+// turned by the angle; in step with rounded_path.cpp and DotUI's
 // roundedpath.cpp.
 static void addContinuousCorner(Path& path, PointF centre, double rx, double ry, double angle)
 {
@@ -195,4 +195,4 @@ Path BubbleShape::path() const
     return path;
 }
 
-} // namespace cutefish::ui
+} // namespace dot::ui

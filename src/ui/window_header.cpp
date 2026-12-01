@@ -13,7 +13,7 @@
 #include "ui/window.h"
 #include "ui/window_controls.h"
 
-namespace cutefish::ui {
+namespace dot::ui {
 
 static constexpr double kButton = window_controls::kButton;
 // The controls sit in the 32-pixel slot the apps centre their margins on.
@@ -188,7 +188,7 @@ void WindowHeader::layout()
         if (button->isVisible())
             row += (row > 0 ? spacing : 0) + size;
     }
-    // FishUI's RowLayout of a start margin item and the buttons' row: each
+    // DotUI's RowLayout of a start margin item and the buttons' row: each
     // cell starts on a whole logical pixel, halves rounding up, so a
     // fractional margin moves the row by up to half a pixel.
     double rowX = std::floor(m_buttonMargin + 0.5) + slotInset;
@@ -234,4 +234,4 @@ void WindowHeader::toggleMaximized()
     window->setMaximized(!window->states().maximized);
 }
 
-} // namespace cutefish::ui
+} // namespace dot::ui

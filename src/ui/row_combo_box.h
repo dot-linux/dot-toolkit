@@ -11,14 +11,14 @@
 
 #include "ui/view.h"
 
-namespace cutefish::ui {
+namespace dot::ui {
 
 class Icon;
 class Label;
 class Menu;
 class ThemeIcon;
 
-// A list row's choice: FishUI's flat combo box, with no fill until the
+// A list row's choice: DotUI's flat combo box, with no fill until the
 // pointer is over it or its menu is open. The chevron is smaller than a
 // framed box's and its drawing ends where a switch does.
 class RowComboBox : public View
@@ -80,4 +80,4 @@ private:
     bool m_fontPreview = false;
 };
 
-} // namespace cutefish::ui
+} // namespace dot::ui

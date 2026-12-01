@@ -16,7 +16,7 @@
 #include "ui/view.h"
 #include "ui/window.h"
 
-using namespace cutefish::ui;
+using namespace dot::ui;
 
 namespace {
 

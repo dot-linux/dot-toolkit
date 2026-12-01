@@ -11,7 +11,7 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-using namespace cutefish::ui;
+using namespace dot::ui;
 
 namespace {
 
@@ -102,7 +102,7 @@ TEST(RoundImageButtonTest, IconSizeFollowsTheButtonAndMargins)
 }
 
 // The plate shows hovered, pressed, checked or highlighted, never disabled,
-// in the text colour at FishUI's alphas over the white window.
+// in the text colour at DotUI's alphas over the white window.
 TEST(RoundImageButtonTest, PlateFollowsTheState)
 {
     Fixture f({10, 10, 24, 24});
@@ -160,7 +160,7 @@ TEST(RoundImageButtonTest, PlateKeepsTheIconsParity)
     }
 }
 
-// A glyph keeps its colour when disabled and fades to 0.35, as FishUI.Icon
+// A glyph keeps its colour when disabled and fades to 0.35, as DotUI.Icon
 // under the button's opacity.
 TEST(RoundImageButtonTest, DisabledGlyphFades)
 {

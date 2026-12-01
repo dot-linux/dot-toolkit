@@ -16,7 +16,7 @@
 
 #include "gpu/gl_interface.h"
 
-using namespace cutefish::ui;
+using namespace dot::ui;
 
 namespace {
 

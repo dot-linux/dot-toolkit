@@ -12,11 +12,11 @@
 
 #include "ui/clipboard.h"
 
-namespace cutefish::base {
+namespace dot::base {
 class EventLoop;
 }
 
-namespace cutefish::ui::wayland {
+namespace dot::ui::wayland {
 
 class Connection;
 
@@ -84,4 +84,4 @@ private:
     std::vector<std::pair<std::string, std::string>> m_sourceData;
 };
 
-} // namespace cutefish::ui::wayland
+} // namespace dot::ui::wayland

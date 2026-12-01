@@ -13,7 +13,7 @@
 #include "ui/painter.h"
 #include "ui/theme.h"
 
-namespace cutefish::ui {
+namespace dot::ui {
 
 // Above 12 px, so the glyph keeps its thin drawing rather than the heavier small one.
 static constexpr double kChevron = 14;
@@ -93,7 +93,7 @@ SizeF RowComboBox::sizeHint() const
     const double iconWidth = m_icon->isVisible() ? kItemIcon + theme.mediumSpacing : 0;
     const double width = theme.largeSpacing + iconWidth + std::ceil(m_label->sizeHint().width)
             + theme.smallSpacing + kChevron + theme.mediumSpacing;
-    // FishUI's text field pads its text by smallSpacing above and below.
+    // DotUI's text field pads its text by smallSpacing above and below.
     const double height = std::max(kHeight, m_label->sizeHint().height + 2 * theme.smallSpacing);
     return {width, height};
 }
@@ -172,7 +172,7 @@ bool RowComboBox::keyPress(const KeyEvent& event)
     }
 }
 
-// FishUI's ComboBoxMenu: a drop-down 3 px under the box, opened on the
+// DotUI's ComboBoxMenu: a drop-down 3 px under the box, opened on the
 // checked row.
 void RowComboBox::toggleMenu(bool fromKeyboard)
 {
@@ -203,4 +203,4 @@ void RowComboBox::toggleMenu(bool fromKeyboard)
     requestPaint();
 }
 
-} // namespace cutefish::ui
+} // namespace dot::ui

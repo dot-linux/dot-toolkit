@@ -9,11 +9,11 @@
 
 #include "ui/view.h"
 
-namespace cutefish::ui {
+namespace dot::ui {
 
 class ThemeIcon;
 
-// FishUI's RoundImageButton: an icon on a round plate that shows on hover
+// DotUI's RoundImageButton: an icon on a round plate that shows on hover
 // and press, kept on the icon's pixel parity so both share a centre.
 class RoundImageButton : public View
 {
@@ -92,4 +92,4 @@ private:
     ThemeIcon* m_image;
 };
 
-} // namespace cutefish::ui
+} // namespace dot::ui

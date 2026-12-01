@@ -28,7 +28,7 @@
 
 #include "test_views.h"
 
-using namespace cutefish::ui;
+using namespace dot::ui;
 
 TEST(WindowTest, HeaderDoubleClickTogglesMaximized)
 {
@@ -182,7 +182,7 @@ TEST(WindowTest, HeldPresentationShowsNothingNew)
     EXPECT_FALSE(TestInput::presentFrame(window, start + 32'000'000).isNull());
 }
 
-// FishUI puts the buttons' row in a RowLayout cell after a start margin item:
+// DotUI puts the buttons' row in a RowLayout cell after a start margin item:
 // the row starts on a whole logical pixel, a half rounding up, while the
 // buttons keep the fractional top margin. Plates sit 6 apart, colored dots 1.
 TEST(WindowTest, HeaderButtonsStartOnAWholePixel)
@@ -653,7 +653,7 @@ TEST(WindowTest, ThemeChangeIsAnnounced)
     const Theme original = Theme::current();
     int announced = 0;
     bool darkWhenAnnounced = false;
-    cutefish::base::Subscription subscription = Theme::changed().connect([&] {
+    dot::base::Subscription subscription = Theme::changed().connect([&] {
         ++announced;
         darkWhenAnnounced = Theme::current().darkMode;
     });
@@ -751,7 +751,7 @@ TEST(WindowTest, ToolTipHidesWhenThePointerLeavesItsView)
     window.show();
     window.grab();
     TestInput::movePointer(window, {200, 140});
-    cutefish::base::EventLoop& loop = Application::instance()->loop();
+    dot::base::EventLoop& loop = Application::instance()->loop();
     loop.startTimer(std::chrono::milliseconds(800), false, [&loop] { loop.quit(); });
     loop.run();
     ASSERT_NE(TestInput::toolTip(window), nullptr);

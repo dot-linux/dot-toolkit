@@ -15,7 +15,7 @@
 #include "ui/painter.h"
 #include "ui/theme.h"
 
-namespace cutefish::ui {
+namespace dot::ui {
 
 RoundImageButton::RoundImageButton(std::string iconName, double size)
     : m_iconName(std::move(iconName))
@@ -54,7 +54,7 @@ void RoundImageButton::setIconSize(double size)
 
 double RoundImageButton::iconSize() const
 {
-    // An int property in FishUI: whole logical pixels.
+    // An int property in DotUI: whole logical pixels.
     return m_iconSize > 0 ? std::round(m_iconSize) : std::round(m_size - m_iconMargins * 2);
 }
 
@@ -184,7 +184,7 @@ void RoundImageButton::paint(Painter& painter)
 
     if (m_iconName.empty())
         return;
-    // A glyph as FishUI.Icon draws it: its colour in every state, faded
+    // A glyph as DotUI.Icon draws it: its colour in every state, faded
     // rather than greyed when disabled.
     const int side = std::max(1, int(std::lround(icon * ratio)));
     const double extent = side / ratio;
@@ -236,4 +236,4 @@ void RoundImageButton::pointerRelease(const PointerEvent& event)
         onClicked();
 }
 
-} // namespace cutefish::ui
+} // namespace dot::ui

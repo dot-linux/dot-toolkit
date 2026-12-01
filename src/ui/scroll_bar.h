@@ -9,7 +9,7 @@
 
 #include "ui/view.h"
 
-namespace cutefish::ui {
+namespace dot::ui {
 
 class Animation;
 
@@ -88,4 +88,4 @@ private:
     std::unique_ptr<Animation> m_fade;
 };
 
-} // namespace cutefish::ui
+} // namespace dot::ui

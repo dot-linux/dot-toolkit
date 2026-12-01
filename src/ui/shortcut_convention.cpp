@@ -5,7 +5,7 @@
 
 #include "base/dbus.h"
 
-namespace cutefish::ui {
+namespace dot::ui {
 
 namespace {
 
@@ -22,9 +22,9 @@ struct Convention
         base::dbus::Connection* bus = base::dbus::Connection::session();
         if (!bus)
             return;
-        proxy = base::dbus::Proxy(bus, "org.cutefish.Keyboard1", "/org/cutefish/Keyboard1", "org.cutefish.Keyboard1");
+        proxy = base::dbus::Proxy(bus, "org.dot.Keyboard1", "/org/dot/Keyboard1", "org.dot.Keyboard1");
         changed = proxy.onSignal("shortcutConventionChanged", [this](const base::dbus::Message&) { refresh(); });
-        watch = bus->watchName("org.cutefish.Keyboard1", [this](const std::string& owner) {
+        watch = bus->watchName("org.dot.Keyboard1", [this](const std::string& owner) {
             if (!owner.empty())
                 refresh();
         });
@@ -47,4 +47,4 @@ bool commandKeys()
     return convention.command;
 }
 
-} // namespace cutefish::ui
+} // namespace dot::ui

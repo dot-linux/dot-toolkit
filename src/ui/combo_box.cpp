@@ -19,7 +19,7 @@
 #include "ui/text_field.h"
 #include "ui/theme.h"
 
-namespace cutefish::ui {
+namespace dot::ui {
 
 // Three medium icons and a large spacing wide, as tall as a text field.
 static constexpr double kMinimumWidth = 3 * 32 + 12;
@@ -29,7 +29,7 @@ static constexpr double kIcon = 22;
 // Half the small spacing between the box and its list.
 static constexpr double kMenuGap = 3;
 
-// An editable box's field, as FishUI's contentItem: a bare text input.
+// An editable box's field, as DotUI's contentItem: a bare text input.
 class ComboBox::EditField : public TextField
 {
 public:
@@ -153,7 +153,7 @@ void ComboBox::setEditable(bool editable)
                 onEditTextChanged();
         };
         m_field->onAccepted = [this] { accept(); };
-        // Above the field, as FishUI's MouseArea at z 1.
+        // Above the field, as DotUI's MouseArea at z 1.
         m_arrow = addChild<ArrowArea>(this);
     } else {
         takeChild(m_arrow);
@@ -283,7 +283,7 @@ void ComboBox::layout()
     const double padding = theme.largeSpacing;
     const RectF bounds = localRect();
     const bool enabled = isEnabled();
-    // FishUI's indicator: kChevron high at a whole logical y.
+    // DotUI's indicator: kChevron high at a whole logical y.
     m_chevron->setGeometry({bounds.width - padding - kChevron, std::round((bounds.height - kChevron) / 2), kChevron,
                             kChevron});
     // The current item's icon, beside the text.
@@ -316,7 +316,7 @@ void ComboBox::paint(Painter& painter)
 {
     const Theme& theme = Theme::current();
     const bool enabled = isEnabled();
-    // Pressed only, as FishUI's (no hover colour); an editable box keeps
+    // Pressed only, as DotUI's (no hover colour); an editable box keeps
     // its colour, the field taking the presses.
     const Color background = color(enabled && !m_field && m_pressed ? ColorId::ComboBoxBackgroundPressed
                                                                      : ColorId::ComboBoxBackground);
@@ -405,4 +405,4 @@ bool ComboBox::keyPress(const KeyEvent& event)
     }
 }
 
-} // namespace cutefish::ui
+} // namespace dot::ui

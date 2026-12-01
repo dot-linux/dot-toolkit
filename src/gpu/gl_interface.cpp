@@ -7,7 +7,7 @@
 #include "include/gpu/ganesh/gl/GrGLInterface.h"
 #include "include/gpu/ganesh/gl/egl/GrGLMakeEGLInterface.h"
 
-namespace cutefish::ui::gpu {
+namespace dot::ui::gpu {
 
 void removeInPlaceDestinationReads(GrGLExtensions& extensions)
 {
@@ -29,4 +29,4 @@ sk_sp<const GrGLInterface> makeGLInterface()
     return made;
 }
 
-} // namespace cutefish::ui::gpu
+} // namespace dot::ui::gpu
