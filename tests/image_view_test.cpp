@@ -450,7 +450,7 @@ TEST_F(ImageViewTest, SharesTheFreedesktopThumbnailCache)
     std::fputs("not an image", file);
     std::fclose(file);
     const fs::path marker = fs::path(dot::base::paths::cacheHome())
-            / "thumbnails/fail/dot/7727b713e72d1077247ab07020b1c845.png";
+            / "thumbnails/fail/dot/eba76ad222528866c20a1364575b2eae.png";
     fs::remove(marker);
     Shown failed = show(broken, {100, 100}, ImageView::FillMode::Stretch, 1,
                         [](ImageView* view) { view->setThumbnail(true); });
