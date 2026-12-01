@@ -173,7 +173,7 @@ const Reference kReferences[] = {
 
 } // namespace
 
-TEST(BubbleShapeTest, MatchesFishUi)
+TEST(BubbleShapeTest, MatchesDotUi)
 {
     for (const Reference& reference : kReferences) {
         BubbleShape shape;
