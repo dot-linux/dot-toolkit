@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <string_view>
 
 #include "base/event_loop.h"
 #include "base/paths.h"
@@ -19,9 +20,10 @@ static constexpr auto kSaveDelay = std::chrono::milliseconds(300);
 
 static std::string storePath()
 {
+    constexpr std::string_view kPrefix = "dot-";
     std::string process = Application::instance()->applicationId();
-    if (process.rfind("dot-", 0) == 0)
-        process.erase(0, 9);
+    if (process.rfind(kPrefix, 0) == 0)
+        process.erase(0, kPrefix.size());
     return process.empty() ? std::string() : base::paths::dotConfig(process);
 }
 
