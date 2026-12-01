@@ -720,7 +720,8 @@ TEST(ControlsTest, CalendarIconShowsTheDate)
                 ++day;
         }
     }
-    EXPECT_GT(day, 30);
+    // The icon draws today's date: one digit (the 1st to the 9th) has fewer dark pixels than two.
+    EXPECT_GT(day, 15);
     EXPECT_LT(day, 44 * 19 * 6 / 10);
 
     const auto reddish = [](const Image& small) {
